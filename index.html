@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Solidarize+ — Sistema de Doações</title>
+
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" onclick="navigateTo('inicio')">
+        <div class="logo-mark" aria-hidden="true">💚</div>
+        <div class="brand-text">
+          <div class="brand-title">Solidarize+</div>
+          <div class="brand-sub">Conectando abundância e escassez</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Principal">
+        <a href="#" data-target="inicio" class="nav-link active">Início</a>
+        <a href="#" data-target="doacoes" class="nav-link">Doações</a>
+        <a href="#" data-target="usuarios" class="nav-link">Usuários</a>
+        <a href="#" data-target="login" class="nav-link">Login</a>
+      </nav>
+
+      <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- INÍCIO -->
+    <section id="inicio" class="page active">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>CONECTANDO ABUNDÂNCIA E ESCASSEZ NA SUA CIDADE</h1>
+          <p class="lead">Uma ponte digital eficiente para doações e relacionamento com ONGs.</p>
+          <div class="hero-ctas">
+            <button class="btn btn-primary" data-target="doacoes">Ver Doações</button>
+            <button class="btn btn-secondary" data-target="usuarios">Ver Usuários</button>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="card-hero">
+            <img src="amigos.jpg" alt="Solidariedade" />
+            <div class="card-hero-body">
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="how-it-works">
+        <h2>Como funciona</h2>
+        <div class="steps">
+          <div class="step">
+            <img src="https://img.icons8.com/?size=100&id=26218&format=png&color=00F1FF" alt="Cadastro" class="step-img">
+            <h3>Cadastre</h3>
+            <p>Item ou necessidade com descrição e foto.</p>
+          </div>
+          <div class="step">
+            <img src="https://img.icons8.com/?size=100&id=36192&format=png&color=E6DC0F" alt="Localize" class="step-img">
+            <h3>Localize</h3>
+            <p>Busque por categoria, região e urgência.</p>
+          </div>
+          <div class="step">
+            <img src="https://img.icons8.com/?size=100&id=crZRD3n5QQvB&format=png&color=3CFF00" alt="Conecte-se" class="step-img">
+            <h3>Conecte-se</h3>
+            <p>Pareamento transparente entre doadores e ONGs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOAÇÕES -->
+    <section id="doacoes" class="page" style="display:none">
+      <div class="page-header">
+        <h2>Doações</h2>
+        <p class="muted">Veja, crie e gerencie doações</p>
+      </div>
+
+      <div class="filters">
+        <input id="searchDoacoes" class="search" placeholder="Buscar por palavra-chave..." />
+      </div>
+
+      <div id="listaDoacoes" class="grid-items"></div>
+
+      <div class="mock-form">
+        <h3>Nova Doação</h3>
+        <div class="form-grid">
+          <label>
+            <span>Título</span>
+            <input type="text" id="tituloDoacao" placeholder="Ex: Cesta Básica" />
+          </label>
+
+          <label>
+            <span>Categoria</span>
+            <select id="categoriaDoacao">
+              <option>Alimentos</option>
+              <option>Roupas</option>
+              <option>Móveis</option>
+              <option>Eletrônicos</option>
+              <option>Outros</option>
+            </select>
+          </label>
+
+          <label class="full">
+            <span>Descrição</span>
+            <textarea id="descricaoDoacao" rows="4" placeholder="Descreva o item, estado, quantidade..."></textarea>
+          </label>
+
+          <label>
+            <span>Imagem (opcional)</span>
+            <input type="file" id="imgDoacao" accept="image/*" />
+          </label>
+
+          <div id="previewImg"></div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" id="btnCriarDoacao">Publicar Doação</button>
+            <button class="btn btn-ghost" type="button" onclick="navigateTo('inicio')">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USUÁRIOS -->
+    <section id="usuarios" class="page" style="display:none">
+      <div class="page-header">
+        <h2>Usuários</h2>
+        <p class="muted">Gerencie contas de doadores e ONGs</p>
+      </div>
+
+      <div id="listaUsuarios" class="grid-items"></div>
+
+      <div class="mock-form">
+        <h3>Novo Usuário</h3>
+        <div class="form-grid">
+          <label>
+            <span>Nome</span>
+            <input type="text" id="nomeUsuario" placeholder="Nome completo" />
+          </label>
+
+          <label>
+            <span>Email</span>
+            <input type="email" id="emailUsuario" placeholder="seu@email.com" />
+          </label>
+
+          <label>
+            <span>Senha</span>
+            <input type="password" id="senhaUsuario" placeholder="Senha (min 6)" />
+          </label>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" id="btnCriarUsuario">Criar Usuário</button>
+            <button class="btn btn-ghost" type="button" onclick="navigateTo('inicio')">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGIN -->
+    <section id="login" class="page" style="display:none">
+      <div class="mock-form" style="max-width:420px;margin:0 auto">
+        <h2 style="text-align:center">Entrar</h2>
+        <div class="form-grid">
+          <label>
+            <span>Email</span>
+            <input type="email" id="loginEmail" placeholder="seu@email.com" />
+          </label>
+          <label>
+            <span>Senha</span>
+            <input type="password" id="loginSenha" placeholder="Senha" />
+          </label>
+          <div class="form-actions">
+            <button class="btn btn-primary" id="btnLogin">Entrar</button>
+            <button class="btn btn-ghost" type="button" onclick="navigateTo('inicio')">Voltar</button>
+          </div>
+          <p id="loginMsg" class="muted" style="text-align:center"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Solidarize+ • Protótipo • Alinhado aos ODS</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
